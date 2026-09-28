@@ -119,8 +119,16 @@ def qprofile_tau2_ci(y, v, level=0.95):
         return np.sum(w * (y - mu) ** 2)
 
     hi_q, lo_q = stats.chi2.ppf([1 - (1 - level) / 2, (1 - level) / 2], k - 1)
-    lower = 0.0 if q_gen(0.0) < hi_q else optimize.brentq(lambda t: q_gen(t) - hi_q, 0.0, 100.0)
-    upper = 0.0 if q_gen(0.0) < lo_q else optimize.brentq(lambda t: q_gen(t) - lo_q, 0.0, 100.0)
+
+    def root(target):
+        if q_gen(0.0) < target:
+            return 0.0
+        b = 1.0
+        while q_gen(b) > target:  # widen the bracket for outcomes on large scales (e.g. TIR)
+            b *= 10
+        return optimize.brentq(lambda t: q_gen(t) - target, 0.0, b)
+
+    lower, upper = root(hi_q), root(lo_q)
     return lower, upper
 
 

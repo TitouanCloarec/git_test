@@ -1,0 +1,226 @@
+==========================================================================================
+RCTs in file: 19
+  intervention_type: {'HCL': 11, 'CGM': 8}
+  age_group: {'Children': 4, 'Adults': 12, 'Mixed': 2, 'Teens': 1}
+  bias: {'moderate': 12, 'Low': 7}
+  country: {'Australia': 5, 'Belgium': 1, 'UK': 1, 'USA': 7, 'New Zealand': 2, 'Germany': 1, 'Poland': 1, 'France': 1}
+  dd_tool: {'PAID': 8, 'PAID_T': 1, '(none)': 3, 'DDS': 7}
+  foh_tool: {'HFS-II W': 7, 'HFS-II': 6, '(none)': 4, 'HFS': 2}
+  follow-up months: median 6.0, range 1.0-6.0; years 2017-2025
+  participants (largest analysed n per trial, summed): 2256
+    Abraham 2021               Australia    HCL  Children  FU  6.0 mo  n=111  DD=PAID    FoH=HFS-II W  RoB=moderate
+    Abraham 2024               Australia    HCL  Children  FU  6.0 mo  n= 42  DD=PAID    FoH=HFS-II    RoB=moderate
+    Visser 2021                Belgium      CGM  Adults    FU  6.0 mo  n=246  DD=PAID    FoH=HFS-II W  RoB=moderate
+    Halliday 2024              Australia    HCL  Adults    FU  6.0 mo  n=107  DD=PAID    FoH=HFS-II W  RoB=moderate
+    Reddy 2017                 UK           CGM  Adults    FU  2.5 mo  n= 40  DD=PAID    FoH=HFS-II    RoB=moderate
+    Hood 2022                  USA          HCL  Children  FU  6.0 mo  n= 71  DD=PAID_T  FoH=HFS-II W  RoB=moderate
+    McAuley 2022               Australia    HCL  Adults    FU  4.0 mo  n= 60  DD=-       FoH=HFS-II W  RoB=Low
+    Pratley 2020               USA          CGM  Adults    FU  6.0 mo  n=193  DD=DDS     FoH=HFS-II    RoB=Low
+    McAuley 2020               Australia    HCL  Adults    FU  6.0 mo  n=120  DD=PAID    FoH=-         RoB=Low
+    Boucher 2020               New Zealand  CGM  Children  FU  6.0 mo  n= 64  DD=-       FoH=HFS-II W  RoB=moderate
+    Heinemann 2018             Germany      CGM  Adults    FU  6.0 mo  n=141  DD=DDS     FoH=HFS-II    RoB=moderate
+    Hohendorff 2025            Poland       CGM  Adults    FU  1.0 mo  n= 23  DD=DDS     FoH=HFS-II W  RoB=moderate
+    Hood 2021                  USA          HCL  Mixed     FU  5.5 mo  n=112  DD=DDS     FoH=-         RoB=moderate
+    Messer 2023                USA          CGM  Mixed     FU  6.0 mo  n=139  DD=PAID    FoH=-         RoB=Low
+    Renard 2024                France       HCL  Adults    FU  3.0 mo  n=193  DD=DDS     FoH=-         RoB=moderate
+    Kudva(Adults) 2021         USA          HCL  Adults    FU  6.0 mo  n=168  DD=DDS     FoH=HFS-II    RoB=Low
+    Kudva(Teens) 2021          USA          HCL  Teens     FU  6.0 mo  n= 47  DD=-       FoH=HFS-II    RoB=moderate
+    Sehgal 2023                New Zealand  CGM  Adults    FU  1.8 mo  n=104  DD=PAID    FoH=HFS       RoB=Low
+    Weissberg-Benchell 2023    USA          HCL  Adults    FU  3.0 mo  n=275  DD=DDS     FoH=HFS       RoB=Low
+
+==========================================================================================
+Diabetes distress (g)
+==========================================================================================
+  Abraham 2021               es=-0.224  se=0.189  95% CI -0.595 to  0.147  n=58/53
+  Abraham 2024               es=-0.107  se=0.303  95% CI -0.701 to  0.487  n=21/21
+  Visser 2021                es=-0.106  se=0.127  95% CI -0.355 to  0.143  n=124/122
+  Halliday 2024              es=-0.442  se=0.195  95% CI -0.824 to -0.060  n=58/49
+  Reddy 2017                 es=-0.244  se=0.311  95% CI -0.854 to  0.366  n=20/20
+  Hood 2022                  es= 0.025  se=0.235  95% CI -0.436 to  0.485  n=37/34
+  Pratley 2020               es=-0.498  se=0.147  95% CI -0.787 to -0.209  n=98/91
+  McAuley 2020               es=-0.374  se=0.183  95% CI -0.733 to -0.015  n=61/59
+  Heinemann 2018             es=-0.513  se=0.171  95% CI -0.847 to -0.178  n=75/66
+  Hohendorff 2025            es= 0.181  se=0.403  95% CI -0.610 to  0.971  n=12/11
+  Hood 2021                  es= 0.142  se=0.188  95% CI -0.227 to  0.510  n=55/57
+  Messer 2023                es= 0.153  se=0.169  95% CI -0.178 to  0.484  n=69/70
+  Renard 2024                es=-0.149  se=0.154  95% CI -0.450 to  0.153  n=131/62
+  Kudva(Adults) 2021         es=-0.304  se=0.164  95% CI -0.625 to  0.017  n=112/56
+  Sehgal 2023                es= 0.213  se=0.195  95% CI -0.169 to  0.596  n=52/52
+  Weissberg-Benchell 2023    es=-0.468  se=0.153  95% CI -0.767 to -0.168  n=221/54
+POOLED: k=16, n=2081, est=-0.20 (-0.32 to -0.07), z=-3.00, p=0.003; tau2=0.0314, I2=48.3% (95% CI 1.9 to 77.2), H2=1.94, Q(15)=28.08, p=0.021; PI -0.60 to 0.21; KH (-0.33 to -0.06), p=0.007; truncated KH p=0.009
+  LOO range -0.226 to -0.171; max p 0.0097; I2 range 41.5-51.8
+    omit Abraham 2021               -0.193 (-0.331 to -0.056) p=0.006 I2=51.8
+    omit Abraham 2024               -0.199 (-0.332 to -0.066) p=0.003 I2=51.1
+    omit Visser 2021                -0.204 (-0.343 to -0.065) p=0.004 I2=50.1
+    omit Halliday 2024              -0.180 (-0.313 to -0.047) p=0.008 I2=49.2
+    omit Reddy 2017                 -0.194 (-0.327 to -0.061) p=0.004 I2=51.3
+    omit Hood 2022                  -0.208 (-0.340 to -0.075) p=0.002 I2=49.8
+    omit Pratley 2020               -0.171 (-0.300 to -0.042) p=0.010 I2=43.7
+    omit McAuley 2020               -0.183 (-0.319 to -0.048) p=0.008 I2=50.3
+    omit Heinemann 2018             -0.173 (-0.303 to -0.043) p=0.009 I2=45.5
+    omit Hohendorff 2025            -0.205 (-0.335 to -0.075) p=0.002 I2=49.8
+    omit Hood 2021                  -0.221 (-0.349 to -0.093) p=<0.001 I2=44.5
+    omit Messer 2023                -0.226 (-0.351 to -0.100) p=<0.001 I2=41.5
+    omit Renard 2024                -0.199 (-0.338 to -0.060) p=0.005 I2=51.3
+    omit Kudva(Adults) 2021         -0.187 (-0.324 to -0.049) p=0.008 I2=51.1
+    omit Sehgal 2023                -0.225 (-0.349 to -0.101) p=<0.001 I2=41.8
+    omit Weissberg-Benchell 2023    -0.174 (-0.305 to -0.042) p=0.010 I2=46.0
+  Egger (traditional): intercept=1.329, t(14)=0.98, p=0.346; RE regression on SE: slope=1.344, z=1.10, p=0.271
+
+==========================================================================================
+Fear of hypoglycaemia (g)
+==========================================================================================
+  Abraham 2021               es=-0.188  se=0.189  95% CI -0.559 to  0.183  n=58/53
+  Abraham 2024               es=-0.235  se=0.304  95% CI -0.830 to  0.361  n=21/21
+  Visser 2021                es=-0.142  se=0.127  95% CI -0.392 to  0.107  n=124/122
+  Halliday 2024              es=-0.706  se=0.199  95% CI -1.095 to -0.317  n=58/49
+  Reddy 2017                 es=-1.289  se=0.342  95% CI -1.959 to -0.619  n=20/20
+  Hood 2022                  es= 0.334  se=0.275  95% CI -0.206 to  0.873  n=25/27
+  McAuley 2022               es= 0.000  se=0.255  95% CI -0.499 to  0.499  n=30/30
+  Pratley 2020               es= 0.000  se=0.143  95% CI -0.281 to  0.281  n=100/93
+  Boucher 2020               es=-0.145  se=0.247  95% CI -0.630 to  0.340  n=33/31
+  Heinemann 2018             es=-0.283  se=0.169  95% CI -0.613 to  0.048  n=75/66
+  Hohendorff 2025            es=-0.197  se=0.403  95% CI -0.988 to  0.594  n=12/11
+  Kudva(Adults) 2021         es=-0.228  se=0.195  95% CI -0.610 to  0.153  n=80/39
+  Kudva(Teens) 2021          es= 0.497  se=0.307  95% CI -0.105 to  1.098  n=31/16
+  Sehgal 2023                es=-0.584  se=0.199  95% CI -0.974 to -0.194  n=52/52
+  Weissberg-Benchell 2023    es=-0.509  se=0.153  95% CI -0.809 to -0.210  n=221/54
+POOLED: k=15, n=1624, est=-0.25 (-0.42 to -0.07), z=-2.74, p=0.006; tau2=0.0705, I2=63.1% (95% CI 32.6 to 89.7), H2=2.71, Q(14)=35.68, p=0.001; PI -0.85 to 0.36; KH (-0.46 to -0.04), p=0.024; truncated KH p=0.024
+  LOO range -0.283 to -0.207; max p 0.0200; I2 range 51.0-67.0
+    omit Abraham 2021               -0.251 (-0.445 to -0.057) p=0.011 I2=66.9
+    omit Abraham 2024               -0.247 (-0.435 to -0.058) p=0.010 I2=66.9
+    omit Visser 2021                -0.256 (-0.453 to -0.060) p=0.010 I2=65.0
+    omit Halliday 2024              -0.210 (-0.380 to -0.041) p=0.015 I2=56.9
+    omit Reddy 2017                 -0.207 (-0.361 to -0.053) p=0.009 I2=51.0
+    omit Hood 2022                  -0.280 (-0.449 to -0.110) p=0.001 I2=58.6
+    omit McAuley 2022               -0.262 (-0.449 to -0.076) p=0.006 I2=65.5
+    omit Pratley 2020               -0.270 (-0.458 to -0.082) p=0.005 I2=62.7
+    omit Boucher 2020               -0.253 (-0.443 to -0.062) p=0.009 I2=66.8
+    omit Heinemann 2018             -0.243 (-0.438 to -0.047) p=0.015 I2=66.7
+    omit Hohendorff 2025            -0.248 (-0.433 to -0.064) p=0.008 I2=66.4
+    omit Kudva(Adults) 2021         -0.248 (-0.442 to -0.053) p=0.012 I2=67.0
+    omit Kudva(Teens) 2021          -0.283 (-0.446 to -0.120) p=<0.001 I2=56.0
+    omit Sehgal 2023                -0.220 (-0.402 to -0.038) p=0.018 I2=62.5
+    omit Weissberg-Benchell 2023    -0.222 (-0.409 to -0.035) p=0.020 I2=62.8
+  Egger (traditional): intercept=-0.035, t(13)=-0.02, p=0.981; RE regression on SE: slope=0.135, z=0.10, p=0.919
+
+==========================================================================================
+HbA1c (MD, mmol/mol)
+==========================================================================================
+  Abraham 2021               es=-4.000  se=1.977  95% CI -7.874 to -0.126  n=58/53
+  Abraham 2024               es=-8.000  se=3.840  95% CI -15.527 to -0.473  n=21/21
+  Visser 2021                es=-3.300  se=1.176  95% CI -5.606 to -0.994  n=124/122
+  Reddy 2017                 es= 0.700  se=3.477  95% CI -6.116 to  7.516  n=20/20
+  McAuley 2022               es=-2.000  se=2.034  95% CI -5.986 to  1.986  n=30/30
+  Pratley 2020               es=-3.300  se=1.392  95% CI -6.028 to -0.572  n=98/91
+  McAuley 2020               es=-3.000  se=1.633  95% CI -6.201 to  0.201  n=61/59
+  Boucher 2020               es= 4.800  se=4.319  95% CI -3.665 to  13.265  n=33/31
+  Heinemann 2018             es=-1.000  se=1.714  95% CI -4.359 to  2.359  n=75/66
+  Sehgal 2023                es=-1.100  se=2.841  95% CI -6.668 to  4.468  n=52/52
+  Weissberg-Benchell 2023    es=-4.400  se=1.754  95% CI -7.837 to -0.963  n=221/54
+POOLED: k=11, n=1392, est=-2.85 (-3.96 to -1.74), z=-5.03, p=<0.001; tau2=0.0000, I2=0.0% (95% CI 0.0 to 83.0), H2=1.00, Q(10)=9.08, p=0.525; PI -4.14 to -1.57; KH (-4.06 to -1.65), p=<0.001; truncated KH p=<0.001
+  LOO range -3.080 to -2.671; max p 0.0000; I2 range 0.0-0.0
+    omit Abraham 2021               -2.749 (-3.910 to -1.587) p=<0.001 I2=0.0
+    omit Abraham 2024               -2.737 (-3.861 to -1.612) p=<0.001 I2=0.0
+    omit Visser 2021                -2.716 (-3.986 to -1.446) p=<0.001 I2=0.0
+    omit Reddy 2017                 -2.949 (-4.076 to -1.822) p=<0.001 I2=0.0
+    omit McAuley 2022               -2.924 (-4.082 to -1.765) p=<0.001 I2=0.0
+    omit Pratley 2020               -2.762 (-3.981 to -1.544) p=<0.001 I2=0.0
+    omit McAuley 2020               -2.831 (-4.018 to -1.645) p=<0.001 I2=0.0
+    omit Boucher 2020               -2.986 (-4.108 to -1.864) p=<0.001 I2=0.0
+    omit Heinemann 2018             -3.080 (-4.259 to -1.901) p=<0.001 I2=0.0
+    omit Sehgal 2023                -2.925 (-4.060 to -1.789) p=<0.001 I2=0.0
+    omit Weissberg-Benchell 2023    -2.671 (-3.846 to -1.495) p=<0.001 I2=0.0
+  Egger (traditional): intercept=0.946, t(9)=1.19, p=0.263; RE regression on SE: slope=0.946, z=1.11, p=0.266
+
+==========================================================================================
+TIR (MD, pp)
+==========================================================================================
+  Abraham 2021               es= 7.900  se=2.365  95% CI  3.265 to  12.535  n=58/53
+  Abraham 2024               es= 18.500  se=4.312  95% CI  10.048 to  26.952  n=21/21
+  Visser 2021                es= 6.500  se=1.969  95% CI  2.640 to  10.360  n=124/122
+  Reddy 2017                 es= 7.800  se=6.408  95% CI -4.760 to  20.360  n=20/20
+  Pratley 2020               es= 9.000  se=1.964  95% CI  5.151 to  12.849  n=98/91
+  McAuley 2020               es= 14.500  se=2.210  95% CI  10.168 to  18.832  n=61/59
+  Heinemann 2018             es= 2.400  se=2.433  95% CI -2.368 to  7.168  n=75/66
+  Hohendorff 2025            es= 3.100  se=5.252  95% CI -7.193 to  13.393  n=12/11
+  Sehgal 2023                es= 0.800  se=3.445  95% CI -5.952 to  7.552  n=52/52
+POOLED: k=9, n=1016, est=7.87 (4.30 to 11.43), z=4.33, p=<0.001; tau2=19.4333, I2=72.3% (95% CI 33.7 to 93.5), H2=3.61, Q(8)=25.96, p=0.001; PI -3.41 to 19.14; KH (3.63 to 12.11), p=0.003; truncated KH p=0.003
+  LOO range 6.778 to 8.696; max p 0.0003; I2 range 59.0-76.4
+    omit Abraham 2021                7.856 ( 3.686 to  12.026) p=<0.001 I2=75.9
+    omit Abraham 2024                6.941 ( 3.643 to  10.239) p=<0.001 I2=66.4
+    omit Visser 2021                 8.080 ( 3.904 to  12.255) p=<0.001 I2=74.4
+    omit Reddy 2017                  7.868 ( 4.047 to  11.688) p=<0.001 I2=76.4
+    omit Pratley 2020                7.680 ( 3.493 to  11.867) p=<0.001 I2=74.6
+    omit McAuley 2020                6.778 ( 3.536 to  10.020) p=<0.001 I2=59.0
+    omit Heinemann 2018              8.696 ( 5.037 to  12.356) p=<0.001 I2=68.8
+    omit Hohendorff 2025             8.234 ( 4.435 to  12.032) p=<0.001 I2=75.5
+    omit Sehgal 2023                 8.691 ( 5.144 to  12.237) p=<0.001 I2=69.6
+
+==========================================================================================
+SENSITIVITY ANALYSES (diabetes distress, g)
+  r = 0.3: k=16, n=2081, est=-0.17 (-0.28 to -0.06), z=-3.07, p=0.002; tau2=0.0146, I2=30.3% (95% CI 0.0 to 68.2), H2=1.44, Q(15)=20.30, p=0.161; PI -0.46 to 0.11; KH (-0.29 to -0.06), p=0.006; truncated KH p=0.008
+  r = 0.7: k=16, n=2081, est=-0.24 (-0.40 to -0.08), z=-2.91, p=0.004; tau2=0.0701, I2=67.5% (95% CI 37.8 to 86.1), H2=3.07, Q(15)=45.55, p=<0.001; PI -0.84 to 0.35; KH (-0.41 to -0.07), p=0.010; truncated KH p=0.011
+  r = 0.8: k=16, n=2081, est=-0.28 (-0.48 to -0.09), z=-2.85, p=0.004; tau2=0.1172, I2=77.5% (95% CI 57.1 to 90.5), H2=4.44, Q(15)=66.19, p=<0.001; PI -1.05 to 0.48; KH (-0.49 to -0.07), p=0.011; truncated KH p=0.012
+  Low risk of bias only: k=6, n=995, est=-0.22 (-0.47 to 0.02), z=-1.78, p=0.076; tau2=0.0674, I2=70.8% (95% CI 24.1 to 95.3), H2=3.42, Q(5)=16.75, p=0.005; PI -1.03 to 0.58; KH (-0.55 to 0.10), p=0.138; truncated KH p=0.138
+  Excluding CGM-vs-CGM (Visser 2021, Reddy 2017): k=14, n=1795, est=-0.20 (-0.35 to -0.06), z=-2.72, p=0.006; tau2=0.0391, I2=53.2% (95% CI 8.7 to 81.3), H2=2.14, Q(13)=27.33, p=0.011; PI -0.66 to 0.26; KH (-0.36 to -0.05), p=0.015; truncated KH p=0.017
+  Messer 2023 if reported SDs are SEs: g=0.018 (se 0.169) instead of 0.153
+  Messer 2023 SE->SD corrected: k=16, n=2081, est=-0.21 (-0.33 to -0.09), z=-3.35, p=<0.001; tau2=0.0250, I2=42.7% (95% CI 0.0 to 75.1), H2=1.74, Q(15)=25.27, p=0.046; PI -0.57 to 0.16; KH (-0.34 to -0.08), p=0.004; truncated KH p=0.004
+  Excluding Messer 2023: k=15, n=1942, est=-0.23 (-0.35 to -0.10), z=-3.53, p=<0.001; tau2=0.0241, I2=41.5% (95% CI 0.0 to 76.0), H2=1.71, Q(14)=23.15, p=0.058; PI -0.59 to 0.14; KH (-0.36 to -0.09), p=0.003; truncated KH p=0.003
+
+SENSITIVITY (fear of hypoglycaemia)
+  r = 0.3: k=15, n=1624, est=-0.21 (-0.35 to -0.07), z=-2.94, p=0.003; tau2=0.0311, I2=43.1% (95% CI 1.3 to 85.5), H2=1.76, Q(14)=26.42, p=0.023; PI -0.62 to 0.20; KH (-0.38 to -0.04), p=0.018; truncated KH p=0.018
+  r = 0.7: k=15, n=1624, est=-0.31 (-0.55 to -0.07), z=-2.56, p=0.011; tau2=0.1652, I2=79.9% (95% CI 62.1 to 93.7), H2=4.96, Q(14)=55.09, p=<0.001; PI -1.23 to 0.61; KH (-0.59 to -0.03), p=0.030; truncated KH p=0.030
+  Low RoB only: k=5, n=751, est=-0.27 (-0.52 to -0.03), z=-2.17, p=0.030; tau2=0.0441, I2=57.4% (95% CI 0.0 to 94.7), H2=2.35, Q(4)=9.65, p=0.047; PI -1.05 to 0.51; KH (-0.61 to 0.07), p=0.091; truncated KH p=0.096
+  Excluding Pratley 2020 (identical values in all cells): k=14, n=1431, est=-0.27 (-0.46 to -0.08), z=-2.82, p=0.005; tau2=0.0745, I2=62.7% (95% CI 29.7 to 90.0), H2=2.68, Q(13)=32.31, p=0.002; PI -0.90 to 0.36; KH (-0.50 to -0.05), p=0.022; truncated KH p=0.022
+  Excluding Reddy 2017 (baseline imbalance): k=14, n=1584, est=-0.21 (-0.36 to -0.05), z=-2.63, p=0.009; tau2=0.0410, I2=51.0% (95% CI 5.5 to 84.1), H2=2.04, Q(13)=26.15, p=0.016; PI -0.68 to 0.27; KH (-0.38 to -0.03), p=0.024; truncated KH p=0.024
+  HFS-II worry subscale only: k=7, n=663, est=-0.17 (-0.40 to 0.06), z=-1.49, p=0.137; tau2=0.0441, I2=48.9% (95% CI 0.0 to 89.8), H2=1.96, Q(6)=11.09, p=0.086; PI -0.79 to 0.44; KH (-0.46 to 0.11), p=0.182; truncated KH p=0.187
+
+==========================================================================================
+SUBGROUPS: Diabetes distress (g)
+  Intervention type: Q_between(1) = 0.40, p = 0.529
+     CGM                    k= 7 n= 882 est=-0.14 (-0.39 to  0.10) p=0.247 I2=66.7% tau2=0.0673
+     HCL                    k= 9 n=1199 est=-0.24 (-0.37 to -0.10) p=<0.001 I2=21.8% tau2=0.0096
+  Age group: Q_between(2) = 8.99, p = 0.011
+     Adults                 k=11 n=1606 est=-0.28 (-0.42 to -0.14) p=<0.001 I2=40.8% tau2=0.0213
+     Children/adolescents   k= 3 n= 224 est=-0.12 (-0.38 to  0.14) p=0.355 I2=0.0% tau2=0.0000
+     Mixed ages             k= 2 n= 251 est= 0.15 (-0.10 to  0.39) p=0.239 I2=0.0% tau2=0.0000
+  Follow-up: Q_between(1) = 1.32, p = 0.250
+     6 months or longer     k=10 n=1334 est=-0.25 (-0.40 to -0.11) p=<0.001 I2=42.7% tau2=0.0232
+     Less than 6 months     k= 6 n= 747 est=-0.08 (-0.33 to  0.16) p=0.508 I2=54.3% tau2=0.0484
+  Risk of bias: Q_between(1) = 0.12, p = 0.726
+     Low                    k= 6 n= 995 est=-0.22 (-0.47 to  0.02) p=0.076 I2=70.8% tau2=0.0674
+     Moderate               k=10 n=1086 est=-0.17 (-0.31 to -0.03) p=0.016 I2=21.8% tau2=0.0109
+
+==========================================================================================
+SUBGROUPS: Fear of hypoglycaemia (g)
+  Intervention type: Q_between(1) = 0.57, p = 0.450
+     CGM                    k= 7 n= 811 est=-0.32 (-0.58 to -0.06) p=0.017 I2=66.7% tau2=0.0749
+     HCL                    k= 8 n= 813 est=-0.17 (-0.44 to  0.09) p=0.198 I2=66.2% tau2=0.0938
+  Age group: Q_between(1) = 4.65, p = 0.031
+     Adults                 k=10 n=1308 est=-0.36 (-0.56 to -0.16) p=<0.001 I2=63.3% tau2=0.0606
+     Children/adolescents   k= 5 n= 316 est= 0.02 (-0.26 to  0.29) p=0.913 I2=31.4% tau2=0.0303
+  Follow-up: Q_between(1) = 2.99, p = 0.084
+     6 months or longer     k=10 n=1122 est=-0.15 (-0.32 to  0.02) p=0.090 I2=47.0% tau2=0.0334
+     Less than 6 months     k= 5 n= 502 est=-0.50 (-0.87 to -0.14) p=0.007 I2=65.2% tau2=0.1077
+  Risk of bias: Q_between(1) = 0.05, p = 0.825
+     Low                    k= 5 n= 751 est=-0.27 (-0.52 to -0.03) p=0.030 I2=57.4% tau2=0.0441
+     Moderate               k=10 n= 873 est=-0.23 (-0.50 to  0.04) p=0.091 I2=71.4% tau2=0.1235
+
+==========================================================================================
+META-REGRESSION: diabetes distress (g)
+--- Diabetes distress (g)
+  Intervention type (HCL vs CGM): k=16, residual tau2=0.0349, I2_res=50.5%, R2=0.0%, Q_res(14)=27.50 p=0.017; omnibus chi2=0.31 p=0.580, KH F p=0.574
+     HCL                    beta=-0.075 (-0.342 to  0.191) p=0.580; KH (-0.356 to  0.206) p=0.574
+  Age group (vs adults): k=16, residual tau2=0.0131, I2_res=28.2%, R2=58.2%, Q_res(13)=17.52 p=0.176; omnibus chi2=7.35 p=0.025, KH F p=0.048
+     Children/adolescents   beta= 0.165 (-0.154 to  0.484) p=0.311; KH (-0.178 to  0.508) p=0.318
+     Mixed                  beta= 0.430 ( 0.111 to  0.750) p=0.008; KH ( 0.087 to  0.773) p=0.018
+  Follow-up (per month): k=16, residual tau2=0.0330, I2_res=49.4%, R2=0.0%, Q_res(14)=26.87 p=0.020; omnibus chi2=0.93 p=0.335, KH F p=0.330
+     Follow-up month        beta=-0.040 (-0.122 to  0.042) p=0.335; KH (-0.126 to  0.045) p=0.330
+--- Fear of hypoglycaemia (g)
+  Intervention type (HCL vs CGM): k=15, residual tau2=0.0861, I2_res=67.0%, R2=0.0%, Q_res(13)=35.65 p=<0.001; omnibus chi2=0.57 p=0.449, KH F p=0.484
+     HCL                    beta= 0.145 (-0.231 to  0.522) p=0.449; KH (-0.290 to  0.581) p=0.484
+  Age group (vs adults): k=15, residual tau2=0.0534, I2_res=56.6%, R2=24.2%, Q_res(13)=29.95 p=0.005; omnibus chi2=4.21 p=0.040, KH F p=0.075
+     Children/adolescents   beta= 0.377 ( 0.017 to  0.737) p=0.040; KH (-0.043 to  0.797) p=0.075
+  Follow-up (per month): k=15, residual tau2=0.0373, I2_res=47.2%, R2=47.1%, Q_res(13)=25.92 p=0.017; omnibus chi2=5.24 p=0.022, KH F p=0.062
+     Follow-up month        beta= 0.107 ( 0.015 to  0.199) p=0.022; KH (-0.006 to  0.221) p=0.062

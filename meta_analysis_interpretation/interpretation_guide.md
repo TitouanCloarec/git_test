@@ -86,7 +86,7 @@ Grouped by urgency. Each one is explained in more detail later in the guide.
 ### Must check (data and analysis choices a reviewer will ask about)
 
 5. **The meta-regression subsets are not representative of the full RCT sample.**† The six trials with *no* glycaemic data (Halliday 2024, Hood 2021, Hood 2022, Messer 2023, Renard 2024, Kudva (Adults) 2021) have a pooled g_rev of **0.10** (95% CI −0.09 to 0.29). The ten trials *with* glycaemic data have a pooled g_rev of **0.26** (0.10 to 0.42). Three of the five trials whose point estimate points toward *worse* distress are in the no-glycaemic-data group. Many of these look like secondary patient-reported-outcome publications. **If the parent trial reports HbA1c or TIR, extract it from the companion paper** (pre-specify this rule). That could raise k from 9 towards 15–16, which would make the meta-regressions much more informative.
-6. **Complete-case exclusion.** `drop if missing(...)` removed 12 of 28 RCTs from the distress analysis. For each of the 12, decide which applies: (a) distress was not measured, (b) it was measured but reported in an unusable format (median/IQR, change score only, SE or CI instead of SD, post-only values), or (c) it was measured but not reported. Case (b) can usually be rescued by standard conversions. Case (c) is outcome-reporting bias and belongs in the risk-of-bias and publication-bias assessment.
+6. **Complete-case exclusion (corrected after seeing `Meta_Analysisv7.csv`).** The file has **19 RCTs plus 9 empty rows**; Stata counts the empty rows, hence "28 obs" and "12 observations deleted". Only **3 RCTs** lack distress data: McAuley 2022, Boucher 2020 and Kudva (Teens) 2021. For each of the 3, decide which applies: (a) distress was not measured, (b) it was measured but reported in an unusable format (median/IQR, change score only, SE or CI instead of SD, post-only values), or (c) it was measured but not reported. Case (b) can usually be rescued by standard conversions. Case (c) is outcome-reporting bias and belongs in the risk-of-bias and publication-bias assessment. Delete the empty rows, or add `drop if missing(author_year)` after the import.
 7. **`numericcols(34 38)`** forces two columns to numeric. Check which variables they are and that no values were silently turned into missing (for example "7,5" written with a decimal comma, "<1", or "NR").
 8. **Imputed pre–post correlation r = 0.50.** This choice changes both the size and the precision of g (see section 2). Check whether any study reported the SD of change directly; if so, use it rather than the imputed value. Report sensitivity analyses at r = 0.3 and r = 0.7 (or 0.8).
 9. **Comparator type.** From the labels, Visser 2021 and Reddy 2017 look like rtCGM-versus-isCGM trials, i.e. one technology against another. Please verify against your extraction sheet. Those trials estimate the *incremental* benefit of one device over another, which is a different contrast from technology versus usual care (SMBG). Visser 2021 carries the largest random-effects weight (9.0%). A sensitivity analysis restricted to technology-versus-no-technology comparisons is strongly advisable.
@@ -202,7 +202,7 @@ For each statistic: **simple** (how to explain it to a non-statistician), **tech
 ### Knapp–Hartung (Hartung–Knapp–Sidik–Jonkman) adjustment
 
 - **Simple:** a more cautious way of computing CIs and p-values when there are few studies. The standard method is known to be over-confident in that situation.
-- **Technical:** multiplies the variance of the estimates by q = Σ wᵢ* (yᵢ − ŷᵢ)² / (k − p) and uses a t(k − p) reference distribution instead of the normal.
+- **Technical:** multiplies the variance of the estimates by q = Σ wᵢ\* (yᵢ − ŷᵢ)² / (k − p) and uses a t(k − p) reference distribution instead of the normal.
   - If q < 1 (as here: 0.917 for TIR, 0.971 for HbA1c, 0.936 for the pooled model†), the KH SE is *smaller* than the Wald SE. The CI may still be wider because of the t critical value (2.36 for 7 df versus 1.96).
   - The *truncated* ("modified") KH uses max(q, 1) so that KH is never less conservative than Wald. Stata: `se(khartung, truncated)`; check that your version supports it.
 - **Watch out:** report KH as a sensitivity analysis (or as the primary analysis if pre-registered). If the conclusions agree, say so in one sentence.
@@ -226,7 +226,7 @@ For each statistic: **simple** (how to explain it to a non-statistician), **tech
 | Statistic | g_rev scale (log) | g scale (forest plot / paper) |
 |---|---|---|
 | Pooled effect | 0.196 | **−0.20** |
-| 95% CI | 0.068 to 0.325 | **−0.33 to −0.07** |
+| 95% CI | 0.068 to 0.325 | **−0.32 to −0.07** |
 | z, p | 3.00, **p = 0.0027** | same |
 | τ² (τ) | 0.0314 (0.177) | same |
 | I², H² | 48.3%, 1.94 | same |
@@ -245,7 +245,7 @@ We can be fairly confident that the average is above zero: the CI excludes zero,
 
 ### Technical explanation
 
-The REML random-effects estimate of the mean standardised difference in change scores (intervention minus control) is g = −0.20 (95% CI −0.33 to −0.07; z = 3.00; p = 0.003).
+The REML random-effects estimate of the mean standardised difference in change scores (intervention minus control) is g = −0.20 (95% CI −0.32 to −0.07; z = 3.00; p = 0.003).
 
 - **Heterogeneity** was moderate: τ² = 0.031 (τ = 0.18), I² = 48% (Q-profile CI roughly 2–77%†), Q(15) = 28.08, p = 0.021.
 - **Spread relative to the mean:** τ (0.18) is about as large as the mean (0.20). That is why the 95% PI (−0.60 to 0.21)† includes zero: the average effect is clearly non-zero, but the true effect in a new setting may be null.
@@ -624,7 +624,7 @@ Fill the `[ ]` placeholders from your logs.
 
 | Analysis | What to expect | Report |
 |---|---|---|
-| r = 0.3 / 0.7 (or 0.8) | |g| shrinks at lower r and grows at higher r; p moves the same way | g (95% CI), p, I² for each r |
+| r = 0.3 / 0.7 (or 0.8) | \|g\| shrinks at lower r and grows at higher r; p moves the same way | g (95% CI), p, I² for each r |
 | Knapp–Hartung (pooled)† | CI −0.33 to −0.06, p = 0.007 (my check) | Confirm with Stata |
 | Excluding high RoB / technology-vs-technology comparators / parent report | Pre-specify | g (95% CI), k |
 | Fixed-effect (optional) | Usually a similar point estimate with a narrower CI | Supplement only |
@@ -682,7 +682,7 @@ Fill the `[ ]` placeholders from your logs.
 
 | Element | Content |
 |---|---|
-| Numbers | Records screened; studies included (RCT n, non-RCT n); total participants; age groups; intervention types; comparators; follow-up range; instruments; RoB summary; **how many studies contributed to each analysis** (e.g. 16 of 28 RCTs for distress; 9 for each meta-regression) |
+| Numbers | Records screened; studies included (RCT n, non-RCT n); total participants; age groups; intervention types; comparators; follow-up range; instruments; RoB summary; **how many studies contributed to each analysis** (e.g. 16 of 19 RCTs for distress; 9 for each meta-regression) |
 | Main text | One or two paragraphs of narrative plus the analysis-flow numbers |
 | Table | **Table 1**: study characteristics |
 | Figure | **Figure 1**: PRISMA 2020 flow diagram |
@@ -847,7 +847,7 @@ Keep three different questions distinct:
 
 ### 12.12 Small-study effects and publication bias
 - **[D]** [Egger p.] My check suggests no asymmetry in the benefit direction†.
-- **[I]** The test has low power, and outcome-reporting bias remains possible: 12 of 28 RCTs contributed no usable distress data.
+- **[I]** The test has low power, and outcome-reporting bias remains possible: 3 of 19 RCTs contributed no usable distress data.
 
 ### 12.13 Clinical implications
 - **[I]** Clinicians can expect a small average psychological benefit from technology. Technology should not be relied on to resolve elevated distress by itself.
@@ -876,7 +876,7 @@ Keep three different questions distinct:
 Be concrete:
 - Small k, particularly for meta-regression (k = 9; low power).
 - Imputed r.
-- Complete-case exclusion (12 of 28 RCTs).
+- Complete-case exclusion (3 of 19 RCTs had no usable distress data).
 - Unblinded, self-reported outcomes.
 - Mixed comparators and instruments, and paediatric respondent issues.
 - Unrepresentative meta-regression subsets†.
@@ -917,7 +917,7 @@ So we cannot say whether psychological benefits track glucose benefits. We certa
 
 ### 13.2 Publication-style Results summary
 
-> **Diabetes distress (RCTs).** Sixteen of the 28 included RCTs ([n] participants) provided data suitable for the change-score meta-analysis. Compared with control conditions, diabetes technologies were associated with a small reduction in diabetes distress (Hedges' g = −0.20, 95% CI −0.33 to −0.07; p = 0.003). Between-study heterogeneity was moderate (τ² = 0.031; I² = 48%; Q = 28.08, df = 15, p = 0.021), and the 95% prediction interval ranged from [−0.60 to 0.21]. The pooled estimate was similar with the Knapp–Hartung adjustment ([95% CI −0.33 to −0.06; p = 0.007]) and in leave-one-out analyses ([range −0.23 to −0.17]), and across pre-specified sensitivity analyses varying the pre–post correlation ([r = 0.3: g = ]; [r = 0.7: g = ]).
+> **Diabetes distress (RCTs).** Sixteen of the 19 included RCTs ([n] participants) provided data suitable for the change-score meta-analysis. Compared with control conditions, diabetes technologies were associated with a small reduction in diabetes distress (Hedges' g = −0.20, 95% CI −0.32 to −0.07; p = 0.003). Between-study heterogeneity was moderate (τ² = 0.031; I² = 48%; Q = 28.08, df = 15, p = 0.021), and the 95% prediction interval ranged from [−0.60 to 0.21]. The pooled estimate was similar with the Knapp–Hartung adjustment ([95% CI −0.33 to −0.06; p = 0.007]) and in leave-one-out analyses ([range −0.23 to −0.17]), and across pre-specified sensitivity analyses varying the pre–post correlation ([r = 0.3: g = ]; [r = 0.7: g = ]).
 >
 > **Glycaemic improvement and diabetes distress.** For meta-regression, effect sizes were sign-reversed so that positive values indicate greater reduction in distress, and glycaemic moderators were coded so that positive values indicate greater improvement with technology relative to control.
 >
@@ -947,13 +947,13 @@ So we cannot say whether psychological benefits track glucose benefits. We certa
 
 ### 13.4 Most important messages for the paper
 
-1. **Primary result:** in RCTs, diabetes technology produced a *small* average reduction in diabetes distress (g −0.20, 95% CI −0.33 to −0.07). It was robust to KH and leave-one-out†.
+1. **Primary result:** in RCTs, diabetes technology produced a *small* average reduction in diabetes distress (g −0.20, 95% CI −0.32 to −0.07). It was robust to KH and leave-one-out†.
 2. **Heterogeneity is moderate but matters in practice:** τ = 0.18 is about as large as the mean effect, and the PI (−0.60 to 0.21)† includes no benefit.
 3. **Glycaemic–psychological link:** there was **no evidence** of a study-level association for TIR (β 0.014/pp; about 0.14 SD per 10 pp, CI −0.22 to 0.51) or HbA1c (β 0.008 per mmol/mol). Both analyses are **underpowered and inconclusive**, not negative.
 4. **Keep three questions separate:** co-occurrence on average, between-trial covariation, and within-person association. Your data address only the first two.
 5. **Report RCT and non-RCT evidence separately.** Compare direction, not magnitude.
 6. **Clinical meaning:** small at the average level and uncertain for individuals. Technology alone is unlikely to be sufficient for people with high distress (interpretation, needs literature).
-7. **Biggest limitations:** small k for meta-regression, imputed r, complete-case loss of 12 of 28 RCTs, unblinded self-reported outcomes, mixed comparators and instruments.
+7. **Biggest limitations:** small k for meta-regression, imputed r, 3 of 19 RCTs without usable distress data, unblinded self-reported outcomes, mixed comparators and instruments.
 
 ### 13.5 Checklist for your statistician
 
@@ -961,7 +961,7 @@ So we cannot say whether psychological benefits track glucose benefits. We certa
 1. The source of "β = 0.041" in earlier notes versus 0.0144 in the log.
 2. The log and exported files were saved in the Non-RCT folder. Confirm they are the RCT analysis and move them.
 3. Which variables `numericcols(34 38)` forces, and whether any values were silently set to missing.
-4. The 12 RCTs excluded for missing distress data. Could any be rescued (median/IQR, change SD, SE/CI, post-only), and did any measure distress without reporting it (outcome-reporting bias)?
+4. The 3 RCTs without distress data (McAuley 2022, Boucher 2020, Kudva (Teens) 2021), and the 9 empty rows in the CSV. Could any of the 3 be rescued (median/IQR, change SD, SE/CI, post-only), and did any measure distress without reporting it (outcome-reporting bias)?
 5. Should glycaemic data for the six no-glycaemic-data trials be extracted from their parent or companion publications?
 6. Whether any trial reports the SD of change or the pre–post correlation directly. Is r = 0.50 appropriate, and which sensitivity values (0.3, 0.7, 0.8) should be used?
 7. Instrument direction, respondent (self versus parent), and subscale consistency, for both distress and FoH.
