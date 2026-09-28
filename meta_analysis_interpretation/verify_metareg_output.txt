@@ -1,0 +1,141 @@
+
+==============================================================================
+1. Pooled random-effects (REML) model, all 16 distress studies
+==============================================================================
+k = 16
+theta (reversed g) = 0.196  95% CI 0.068 to 0.325  z = 3.00  p = 0.0027
+  -> on the original g scale: g = -0.196 (95% CI -0.325 to -0.068)
+tau2 = 0.0314  tau = 0.177  I2 = 48.33%  H2 = 1.94
+Q(15) = 28.08  p = 0.0211
+Q-profile 95% CI: tau2 0.0006 to 0.1136  ->  I2 1.9% to 77.2%
+95% prediction interval (reversed g): -0.209 to 0.601  -> g scale: -0.601 to 0.209
+Knapp-Hartung pooled: 95% CI 0.061 to 0.331  p = 0.0073  (scaling s2 = 0.936)
+Truncated KH pooled:  95% CI 0.057 to 0.336  p = 0.0090
+
+Leave-one-out, pooled distress effect (reversed g):
+  omit Abraham,2021              theta = 0.193 (0.056 to 0.331)  p = 0.0058  I2 =  51.8%  tau2 = 0.0359
+  omit Abraham,2024              theta = 0.199 (0.066 to 0.332)  p = 0.0033  I2 =  51.1%  tau2 = 0.0336
+  omit Visser,2021               theta = 0.204 (0.065 to 0.343)  p = 0.0041  I2 =  50.1%  tau2 = 0.0361
+  omit Halliday,2024             theta = 0.180 (0.047 to 0.313)  p = 0.0082  I2 =  49.2%  tau2 = 0.0323
+  omit Reddy,2017                theta = 0.194 (0.061 to 0.327)  p = 0.0042  I2 =  51.3%  tau2 = 0.0338
+  omit Hood,2022                 theta = 0.208 (0.075 to 0.340)  p = 0.0022  I2 =  49.8%  tau2 = 0.0325
+  omit Pratley,2020              theta = 0.171 (0.042 to 0.300)  p = 0.0096  I2 =  43.7%  tau2 = 0.0270
+  omit McAuley,2020              theta = 0.183 (0.048 to 0.319)  p = 0.0081  I2 =  50.3%  tau2 = 0.0340
+  omit Heinemann,2018            theta = 0.173 (0.043 to 0.303)  p = 0.0090  I2 =  45.5%  tau2 = 0.0283
+  omit Hohendorff,2025           theta = 0.205 (0.075 to 0.335)  p = 0.0020  I2 =  49.8%  tau2 = 0.0316
+  omit Hood,2021                 theta = 0.221 (0.093 to 0.349)  p = 0.0007  I2 =  44.5%  tau2 = 0.0269
+  omit Messer,2023               theta = 0.226 (0.100 to 0.351)  p = 0.0004  I2 =  41.5%  tau2 = 0.0241
+  omit Renard,2024               theta = 0.199 (0.060 to 0.338)  p = 0.0049  I2 =  51.3%  tau2 = 0.0364
+  omit Kudva(Adults),2021        theta = 0.187 (0.049 to 0.324)  p = 0.0079  I2 =  51.1%  tau2 = 0.0357
+  omit Sehgal,2023               theta = 0.225 (0.101 to 0.349)  p = 0.0004  I2 =  41.8%  tau2 = 0.0239
+  omit Weissberg-Benchell,2023   theta = 0.174 (0.042 to 0.305)  p = 0.0097  I2 =  46.0%  tau2 = 0.0295
+  range of LOO estimates: 0.171 to 0.226; all p < 0.05: True
+
+Small-study effects (cross-check only; run `meta bias` / `meta funnelplot` in Stata):
+  Classic Egger (traditional): intercept = -1.329, t(14) = -0.98, p = 0.346
+  RE (REML) regression on SE: slope = -1.344, z = -1.10, p = 0.271
+  Studies ordered by SE (most precise first):
+    Visser,2021               SE = 0.127  reversed g =  0.106
+    Pratley,2020              SE = 0.147  reversed g =  0.498
+    Weissberg-Benchell,2023   SE = 0.153  reversed g =  0.468
+    Renard,2024               SE = 0.154  reversed g =  0.149
+    Kudva(Adults),2021        SE = 0.164  reversed g =  0.304
+    Messer,2023               SE = 0.169  reversed g = -0.153
+    Heinemann,2018            SE = 0.171  reversed g =  0.513
+    McAuley,2020              SE = 0.183  reversed g =  0.374
+    Hood,2021                 SE = 0.188  reversed g = -0.142
+    Abraham,2021              SE = 0.189  reversed g =  0.224
+    Halliday,2024             SE = 0.195  reversed g =  0.442
+    Sehgal,2023               SE = 0.195  reversed g = -0.213
+    Hood,2022                 SE = 0.235  reversed g = -0.025
+    Abraham,2024              SE = 0.303  reversed g =  0.107
+    Reddy,2017                SE = 0.311  reversed g =  0.244
+    Hohendorff,2025           SE = 0.403  reversed g = -0.181
+
+==============================================================================
+2. Meta-regression: distress improvement on TIR improvement (k = 9)
+==============================================================================
+Intercept-only model in the SAME 9 studies: theta = 0.229 (0.053 to 0.405), p = 0.0109, tau2_0 = 0.03064, I2 = 45.18%
+Meta-regression: residual tau2 = 0.03242, I2_res = 46.83%, H2 = 1.88, R2 = 0.00% (raw -5.8% before truncation at 0)
+Q_res(7) = 12.66, p = 0.0808
+  slope     = 0.01441  SE = 0.01844  z = 0.78  p = 0.435  95% CI -0.0217 to 0.0506
+  intercept = 0.1193  SE = 0.1669  p = 0.475  95% CI -0.2079 to 0.4464
+  Knapp-Hartung: slope SE = 0.01766, p = 0.441, 95% CI -0.0274 to 0.0562 (scaling s2 = 0.917 < 1, so KH SE is slightly SMALLER than the Wald SE)
+  Truncated KH:  p = 0.460, 95% CI -0.0292 to 0.0580
+  Observed TIR improvement range: 0.8 to 18.5 percentage points; mean 7.83, SD 5.73
+    per 1 percentage point: change in reversed g = 0.014 (Wald 95% CI -0.022 to 0.051; KH 95% CI -0.027 to 0.056)
+    per 5 percentage points: change in reversed g = 0.072 (Wald 95% CI -0.109 to 0.253; KH 95% CI -0.137 to 0.281)
+    per 10 percentage points: change in reversed g = 0.144 (Wald 95% CI -0.217 to 0.506; KH 95% CI -0.274 to 0.562)
+    slope detectable with 80% power (two-sided alpha 0.05): 0.052 per percentage point (= 0.52 per 10 percentage points)
+    same slope on the ORIGINAL g scale (negative = benefit): -0.01441
+    per 1 SD of the moderator (5.73): 0.083 (95% CI -0.125 to 0.290)
+    predicted reversed g at TIR improvement = 0.0: 0.119
+    predicted reversed g at TIR improvement = 7.8: 0.232
+    predicted reversed g at TIR improvement = 18.5: 0.386
+  Leave-one-out slope:
+    omit Abraham,2021              slope =  0.0142 (-0.0245 to 0.0529), p = 0.472
+    omit Abraham,2024              slope =  0.0282 (-0.0169 to 0.0732), p = 0.220
+    omit Visser,2021               slope =  0.0133 (-0.0252 to 0.0518), p = 0.498
+    omit Reddy,2017                slope =  0.0143 (-0.0233 to 0.0519), p = 0.457
+    omit Pratley,2020              slope =  0.0118 (-0.0239 to 0.0474), p = 0.518
+    omit McAuley,2020              slope =  0.0114 (-0.0338 to 0.0566), p = 0.621
+    omit Heinemann,2018            slope =  0.0310 (-0.0023 to 0.0643), p = 0.068
+    omit Hohendorff,2025           slope =  0.0114 (-0.0257 to 0.0486), p = 0.546
+    omit Sehgal,2023               slope = -0.0026 (-0.0395 to 0.0342), p = 0.889
+
+==============================================================================
+2. Meta-regression: distress improvement on HbA1c improvement (k = 9)
+==============================================================================
+Intercept-only model in the SAME 9 studies: theta = 0.277 (0.114 to 0.441), p = 0.0009, tau2_0 = 0.02799, I2 = 46.71%
+Meta-regression: residual tau2 = 0.03304, I2_res = 51.97%, H2 = 2.08, R2 = 0.00% (raw -18.1% before truncation at 0)
+Q_res(7) = 14.37, p = 0.0449
+  slope     = 0.00799  SE = 0.04596  z = 0.17  p = 0.862  95% CI -0.0821 to 0.0981
+  intercept = 0.2522  SE = 0.1642  p = 0.124  95% CI -0.0695 to 0.5740
+  Knapp-Hartung: slope SE = 0.04528, p = 0.865, 95% CI -0.0991 to 0.1151 (scaling s2 = 0.971 < 1, so KH SE is slightly SMALLER than the Wald SE)
+  Truncated KH:  p = 0.867, 95% CI -0.1007 to 0.1167
+  Observed HbA1c improvement range: -0.7 to 8.0 mmol/mols; mean 3.04, SD 2.49
+    per 1 mmol/mol: change in reversed g = 0.008 (Wald 95% CI -0.082 to 0.098; KH 95% CI -0.099 to 0.115)
+    per 3 mmol/mols: change in reversed g = 0.024 (Wald 95% CI -0.246 to 0.294; KH 95% CI -0.297 to 0.345)
+    per 5 mmol/mols: change in reversed g = 0.040 (Wald 95% CI -0.410 to 0.490; KH 95% CI -0.495 to 0.575)
+    per 10.93 mmol/mols: change in reversed g = 0.087 (Wald 95% CI -0.897 to 1.072; KH 95% CI -1.083 to 1.258)
+    slope detectable with 80% power (two-sided alpha 0.05): 0.129 per mmol/mol (= 0.64 per 5 mmol/mols)
+    same slope on the ORIGINAL g scale (negative = benefit): -0.00799
+    per 1 SD of the moderator (2.49): 0.020 (95% CI -0.204 to 0.244)
+    predicted reversed g at HbA1c improvement = 0.0: 0.252
+    predicted reversed g at HbA1c improvement = 3.3: 0.279
+    predicted reversed g at HbA1c improvement = 8.0: 0.316
+  Leave-one-out slope:
+    omit Abraham,2021              slope =  0.0091 (-0.0868 to 0.1050), p = 0.853
+    omit Abraham,2024              slope =  0.0417 (-0.0810 to 0.1644), p = 0.505
+    omit Visser,2021               slope =  0.0102 (-0.0810 to 0.1013), p = 0.827
+    omit Reddy,2017                slope =  0.0071 (-0.1000 to 0.1142), p = 0.897
+    omit Pratley,2020              slope =  0.0053 (-0.0853 to 0.0958), p = 0.909
+    omit McAuley,2020              slope =  0.0072 (-0.0871 to 0.1016), p = 0.880
+    omit Heinemann,2018            slope =  0.0334 (-0.0617 to 0.1285), p = 0.491
+    omit Sehgal,2023               slope = -0.0275 (-0.1108 to 0.0558), p = 0.518
+    omit Weissberg-Benchell,2023   slope = -0.0038 (-0.0997 to 0.0921), p = 0.938
+
+==============================================================================
+3. Consistency checks on the glycaemic moderators
+==============================================================================
+TIR-only studies:   ['Hohendorff,2025']
+HbA1c-only studies: ['Weissberg-Benchell,2023']
+Studies in both:    8
+Correlation of TIR improvement with HbA1c improvement across the 8 shared studies: r = 0.74 (p = 0.037)
+Relative inverse-variance weight of each study (fixed-effect, all 16):
+    Visser,2021                12.8%
+    Pratley,2020                9.5%
+    Weissberg-Benchell,2023     8.9%
+    Renard,2024                 8.7%
+    Kudva(Adults),2021          7.7%
+    Messer,2023                 7.2%
+    Heinemann,2018              7.1%
+    McAuley,2020                6.2%
+    Hood,2021                   5.8%
+    Abraham,2021                5.8%
+    Halliday,2024               5.4%
+    Sehgal,2023                 5.4%
+    Hood,2022                   3.7%
+    Abraham,2024                2.3%
+    Reddy,2017                  2.1%
+    Hohendorff,2025             1.3%

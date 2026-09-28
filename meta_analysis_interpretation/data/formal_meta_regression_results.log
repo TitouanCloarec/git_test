@@ -1,0 +1,534 @@
+----------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  /Users/titouancloarec/Desktop/Non-RCT_meta_analysis_results/formal_me
+> ta_regression_results.log
+  log type:  text
+ opened on:  28 Sep 2026, 13:15:58
+
+. 
+. import delimited "$rctfile", numericcols(34 38) clear
+(encoding automatically selected: UTF-8)
+(48 vars, 28 obs)
+
+. 
+. 
+. * ---------------------------------------------------------
+
+. * Create diabetes distress Hedges' g and standard error
+
+. * ---------------------------------------------------------
+
+. drop if missing(n_t_dd, n_c_dd, mean_t_bl_dd, sd_t_bl_dd, mean_t_fu_dd, sd_t_fu_
+> dd, mean_c_bl_dd, sd_c_bl_dd, mean_c_fu_dd, sd_c_fu_dd)
+(12 observations deleted)
+
+. 
+. gen change_t_dd = mean_t_fu_dd - mean_t_bl_dd
+
+. gen change_c_dd = mean_c_fu_dd - mean_c_bl_dd
+
+. 
+. gen sd_change_t = sqrt(sd_t_bl_dd^2 + sd_t_fu_dd^2 - 2*0.50*sd_t_bl_dd*sd_t_fu_d
+> d)
+
+. gen sd_change_c = sqrt(sd_c_bl_dd^2 + sd_c_fu_dd^2 - 2*0.50*sd_c_bl_dd*sd_c_fu_d
+> d)
+
+. 
+. meta esize n_t_dd change_t_dd sd_change_t n_c_dd change_c_dd sd_change_c, esize(
+> hedgesg) studylabel(author_year)
+
+Meta-analysis setting information
+
+ Study information
+    No. of studies: 16
+       Study label: author_year
+        Study size: _meta_studysize
+      Summary data: n_t_dd change_t_dd sd_change_t n_c_dd change_c_dd sd_change_c
+
+       Effect size
+              Type: hedgesg
+             Label: Hedges's g
+          Variable: _meta_es
+   Bias correction: Approximate
+
+         Precision
+         Std. err.: _meta_se
+    Std. err. adj.: None
+                CI: [_meta_cil, _meta_ciu]
+          CI level: 95%
+
+  Model and method
+             Model: Random effects
+            Method: REML
+
+. 
+. capture drop g_distress
+
+. capture drop se_g_distress
+
+. capture drop distress_improve
+
+. capture drop se_distress_improve
+
+. 
+. gen g_distress = _meta_es
+
+. gen se_g_distress = _meta_se
+
+. gen distress_improve = -g_distress
+
+. gen se_distress_improve = se_g_distress
+
+. 
+. * ---------------------------------------------------------
+
+. * Create HbA1c treatment effect
+
+. * HbA1c is reported in mmol/mol.
+
+. * Negative treatment effect = HbA1c reduction = improvement.
+
+. * Reverse sign so higher values mean greater improvement.
+
+. * ---------------------------------------------------------
+
+. capture drop change_t_hba1c
+
+. capture drop change_c_hba1c
+
+. capture drop hba1c_effect
+
+. capture drop hba1c_improve
+
+. 
+. gen change_t_hba1c = hba1c_fu_t - hba1c_bl_t
+(7 missing values generated)
+
+. gen change_c_hba1c = hba1c_fu_c - hba1c_bl_c
+(7 missing values generated)
+
+. gen hba1c_effect = change_t_hba1c - change_c_hba1c
+(7 missing values generated)
+
+. gen hba1c_improve = -hba1c_effect
+(7 missing values generated)
+
+. 
+. * ---------------------------------------------------------
+
+. * Create TIR treatment effect
+
+. * TIR is reported in percentage points.
+
+. * Positive treatment effect already means improvement.
+
+. * ---------------------------------------------------------
+
+. capture drop change_t_tir
+
+. capture drop change_c_tir
+
+. capture drop tir_effect
+
+. capture drop tir_improve
+
+. 
+. gen change_t_tir = tir_fu_t - tir_bl_t
+(7 missing values generated)
+
+. gen change_c_tir = tir_fu_c - tir_bl_c
+(7 missing values generated)
+
+. gen tir_effect = change_t_tir - change_c_tir
+(7 missing values generated)
+
+. gen tir_improve = tir_effect
+(7 missing values generated)
+
+. 
+. * ---------------------------------------------------------
+
+. * Unit checks
+
+. * ---------------------------------------------------------
+
+. display "HbA1c unit check: all HbA1c values should be in mmol/mol."
+HbA1c unit check: all HbA1c values should be in mmol/mol.
+
+. summarize hba1c_bl_t hba1c_fu_t hba1c_bl_c hba1c_fu_c
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+  hba1c_bl_t |          9    61.44444    7.213722       56.3         80
+  hba1c_fu_t |          9    57.33333    6.114941         53         73
+  hba1c_bl_c |          9        61.6    8.719088       55.8         84
+  hba1c_fu_c |          9    60.53333    9.526936       52.3         85
+
+. list author_year hba1c_bl_t hba1c_fu_t hba1c_bl_c hba1c_fu_c if (hba1c_bl_t<20 &
+>  !missing(hba1c_bl_t)) | (hba1c_fu_t<20 & !missing(hba1c_fu_t)) | (hba1c_bl_c<20
+>  & !missing(hba1c_bl_c)) | (hba1c_fu_c<20 & !missing(hba1c_fu_c))
+
+. 
+. display "TIR unit check: all TIR values should be percentages / percentage point
+> s, not proportions."
+TIR unit check: all TIR values should be percentages / percentage points, not prop
+> ortions.
+
+. summarize tir_bl_t tir_fu_t tir_bl_c tir_fu_c
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+    tir_bl_t |          9    55.53333    13.49593       36.7         88
+    tir_fu_t |          9    62.97778    11.64021       51.9         90
+    tir_bl_c |          9    55.48889    12.94666       34.7       85.2
+    tir_fu_c |          9        55.1    13.44284       31.4       84.1
+
+. list author_year tir_bl_t tir_fu_t tir_bl_c tir_fu_c if (tir_bl_t>0 & tir_bl_t<=
+> 1) | (tir_fu_t>0 & tir_fu_t<=1) | (tir_bl_c>0 & tir_bl_c<=1) | (tir_fu_c>0 & tir
+> _fu_c<=1)
+
+. 
+. * ---------------------------------------------------------
+
+. * Export checking table for all diabetes distress studies
+
+. * ---------------------------------------------------------
+
+. preserve
+
+. keep author_year g_distress se_g_distress distress_improve hba1c_bl_t hba1c_fu_t
+>  hba1c_bl_c hba1c_fu_c hba1c_effect hba1c_improve tir_bl_t tir_fu_t tir_bl_c tir
+> _fu_c tir_effect tir_improve
+
+. export delimited using "checking_table_all_distress_studies.csv", replace
+file checking_table_all_distress_studies.csv saved
+
+. restore
+
+. 
+. * ---------------------------------------------------------
+
+. * Separate complete-case checking table: HbA1c meta-regression
+
+. * ---------------------------------------------------------
+
+. preserve
+
+. drop if missing(distress_improve, se_distress_improve, hba1c_improve)
+(7 observations deleted)
+
+. count
+  9
+
+. keep author_year g_distress se_g_distress distress_improve hba1c_bl_t hba1c_fu_t
+>  hba1c_bl_c hba1c_fu_c hba1c_effect hba1c_improve
+
+. export delimited using "checking_table_HbA1c_metareg_studies.csv", replace
+file checking_table_HbA1c_metareg_studies.csv saved
+
+. restore
+
+. 
+. * ---------------------------------------------------------
+
+. * Separate complete-case checking table: TIR meta-regression
+
+. * ---------------------------------------------------------
+
+. preserve
+
+. drop if missing(distress_improve, se_distress_improve, tir_improve)
+(7 observations deleted)
+
+. count
+  9
+
+. keep author_year g_distress se_g_distress distress_improve tir_bl_t tir_fu_t tir
+> _bl_c tir_fu_c tir_effect tir_improve
+
+. export delimited using "checking_table_TIR_metareg_studies.csv", replace
+file checking_table_TIR_metareg_studies.csv saved
+
+. restore
+
+. 
+. * ---------------------------------------------------------
+
+. * Overall random-effects meta-analysis
+
+. * Report tau² and I² for this overall model
+
+. * ---------------------------------------------------------
+
+. meta set distress_improve se_distress_improve, studylabel(author_year)
+
+Meta-analysis setting information
+
+ Study information
+    No. of studies: 16
+       Study label: author_year
+        Study size: N/A
+
+       Effect size
+              Type: <generic>
+             Label: Effect size
+          Variable: distress_improve
+
+         Precision
+         Std. err.: se_distress_improve
+                CI: [_meta_cil, _meta_ciu]
+          CI level: 95%
+
+  Model and method
+             Model: Random effects
+            Method: REML
+
+. meta summarize, random(reml)
+
+  Effect-size label: Effect size
+        Effect size: distress_improve
+          Std. err.: se_distress_improve
+        Study label: author_year
+
+Meta-analysis summary                           Number of studies =     16
+Random-effects model                            Heterogeneity:
+Method: REML                                                tau2 =  0.0314
+                                                          I2 (%) =   48.33
+                                                              H2 =    1.94
+
+--------------------------------------------------------------------------
+                  Study |    Effect size    [95% conf. interval]  % weight
+------------------------+-------------------------------------------------
+           Abraham,2021 |          0.224      -0.147       0.595      6.37
+           Abraham,2024 |          0.107      -0.487       0.701      3.48
+            Visser,2021 |          0.106      -0.143       0.355      9.01
+          Halliday,2024 |          0.442       0.060       0.824      6.17
+             Reddy,2017 |          0.244      -0.366       0.854      3.34
+              Hood,2022 |         -0.025      -0.485       0.436      4.95
+           Pratley,2020 |          0.498       0.209       0.787      8.07
+           McAuley,2020 |          0.374       0.015       0.733      6.60
+         Heinemann,2018 |          0.513       0.178       0.847      7.08
+        Hohendorff,2025 |         -0.181      -0.971       0.610      2.21
+              Hood,2021 |         -0.142      -0.510       0.227      6.42
+            Messer,2023 |         -0.153      -0.484       0.178      7.15
+            Renard,2024 |          0.149      -0.153       0.450      7.79
+     Kudva(Adults),2021 |          0.304      -0.017       0.625      7.36
+            Sehgal,2023 |         -0.213      -0.596       0.169      6.16
+Weissberg-Benchell,2023 |          0.468       0.168       0.767      7.83
+------------------------+-------------------------------------------------
+                  theta |          0.196       0.068       0.325
+--------------------------------------------------------------------------
+Test of theta = 0: z = 3.00                            Prob > |z| = 0.0027
+Test of homogeneity: Q = chi2(15) = 28.08                Prob > Q = 0.0211
+
+. 
+. * ---------------------------------------------------------
+
+. * TIR random-effects meta-regression: main REML model
+
+. * ---------------------------------------------------------
+
+. preserve
+
+. drop if missing(distress_improve, se_distress_improve, tir_improve)
+(7 observations deleted)
+
+. count
+  9
+
+. meta set distress_improve se_distress_improve, studylabel(author_year)
+
+Meta-analysis setting information
+
+ Study information
+    No. of studies: 9
+       Study label: author_year
+        Study size: N/A
+
+       Effect size
+              Type: <generic>
+             Label: Effect size
+          Variable: distress_improve
+
+         Precision
+         Std. err.: se_distress_improve
+                CI: [_meta_cil, _meta_ciu]
+          CI level: 95%
+
+  Model and method
+             Model: Random effects
+            Method: REML
+
+. display "MAIN REML META-REGRESSION: TIR improvement"
+MAIN REML META-REGRESSION: TIR improvement
+
+. meta regress tir_improve, random(reml)
+
+  Effect-size label: Effect size
+        Effect size: distress_improve
+          Std. err.: se_distress_improve
+
+Random-effects meta-regression                      Number of obs  =         9
+Method: REML                                        Residual heterogeneity:
+                                                                tau2 =  .03242
+                                                              I2 (%) =   46.83
+                                                                  H2 =    1.88
+                                                       R-squared (%) =    0.00
+                                                    Wald chi2(1)   =      0.61
+                                                    Prob > chi2    =    0.4345
+------------------------------------------------------------------------------
+    _meta_es | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ tir_improve |   .0144126   .0184424     0.78   0.435    -.0217338    .0505589
+       _cons |   .1192866   .1669135     0.71   0.475    -.2078579    .4464311
+------------------------------------------------------------------------------
+Test of residual homogeneity: Q_res = chi2(7) = 12.66    Prob > Q_res = 0.0808
+
+. estat bubbleplot, title("TIR and distress") xtitle("TIR improvement (percentage 
+> points)") ytitle("Diabetes distress improvement (reversed Hedges' g)")
+
+. graph export "meta_regression_TIR_distress.png", replace width(3000)
+file
+    /Users/titouancloarec/Desktop/Non-RCT_meta_analysis_results/meta_regression_
+    > TIR_distress.png saved as PNG format
+
+. 
+. * Knapp-Hartung small-sample sensitivity analysis: TIR
+
+. display "KNAPP-HARTUNG SENSITIVITY ANALYSIS: TIR improvement"
+KNAPP-HARTUNG SENSITIVITY ANALYSIS: TIR improvement
+
+. meta regress tir_improve, random(reml) se(khartung)
+
+  Effect-size label: Effect size
+        Effect size: distress_improve
+          Std. err.: se_distress_improve
+
+Random-effects meta-regression                      Number of obs  =         9
+Method: REML                                        Residual heterogeneity:
+SE adjustment: Knapp–Hartung                                    tau2 =  .03242
+                                                              I2 (%) =   46.83
+                                                                  H2 =    1.88
+                                                       R-squared (%) =    0.00
+                                                    Model F(1,7)   =      0.67
+                                                    Prob > F       =    0.4414
+------------------------------------------------------------------------------
+    _meta_es | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ tir_improve |   .0144126   .0176648     0.82   0.441    -.0273582    .0561833
+       _cons |   .1192866   .1598766     0.75   0.480    -.2587615    .4973347
+------------------------------------------------------------------------------
+Test of residual homogeneity: Q_res = chi2(7) = 12.66    Prob > Q_res = 0.0808
+
+. restore
+
+. 
+. * ---------------------------------------------------------
+
+. * HbA1c random-effects meta-regression: main REML model
+
+. * ---------------------------------------------------------
+
+. preserve
+
+. drop if missing(distress_improve, se_distress_improve, hba1c_improve)
+(7 observations deleted)
+
+. count
+  9
+
+. meta set distress_improve se_distress_improve, studylabel(author_year)
+
+Meta-analysis setting information
+
+ Study information
+    No. of studies: 9
+       Study label: author_year
+        Study size: N/A
+
+       Effect size
+              Type: <generic>
+             Label: Effect size
+          Variable: distress_improve
+
+         Precision
+         Std. err.: se_distress_improve
+                CI: [_meta_cil, _meta_ciu]
+          CI level: 95%
+
+  Model and method
+             Model: Random effects
+            Method: REML
+
+. display "MAIN REML META-REGRESSION: HbA1c improvement"
+MAIN REML META-REGRESSION: HbA1c improvement
+
+. meta regress hba1c_improve, random(reml)
+
+  Effect-size label: Effect size
+        Effect size: distress_improve
+          Std. err.: se_distress_improve
+
+Random-effects meta-regression                      Number of obs  =         9
+Method: REML                                        Residual heterogeneity:
+                                                                tau2 =  .03304
+                                                              I2 (%) =   51.97
+                                                                  H2 =    2.08
+                                                       R-squared (%) =    0.00
+                                                    Wald chi2(1)   =      0.03
+                                                    Prob > chi2    =    0.8620
+-------------------------------------------------------------------------------
+     _meta_es | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+--------------+----------------------------------------------------------------
+hba1c_improve |   .0079915   .0459594     0.17   0.862    -.0820872    .0980702
+        _cons |   .2522256   .1641647     1.54   0.124    -.0695314    .5739826
+-------------------------------------------------------------------------------
+Test of residual homogeneity: Q_res = chi2(7) = 14.37    Prob > Q_res = 0.0449
+
+. estat bubbleplot, title("HbA1c and distress") xtitle("HbA1c improvement (mmol/mo
+> l)") ytitle("Diabetes distress improvement (reversed Hedges' g)")
+
+. graph export "meta_regression_HbA1c_distress.png", replace width(3000)
+file
+    /Users/titouancloarec/Desktop/Non-RCT_meta_analysis_results/meta_regression_
+    > HbA1c_distress.png saved as PNG format
+
+. 
+. * Knapp-Hartung small-sample sensitivity analysis: HbA1c
+
+. display "KNAPP-HARTUNG SENSITIVITY ANALYSIS: HbA1c improvement"
+KNAPP-HARTUNG SENSITIVITY ANALYSIS: HbA1c improvement
+
+. meta regress hba1c_improve, random(reml) se(khartung)
+
+  Effect-size label: Effect size
+        Effect size: distress_improve
+          Std. err.: se_distress_improve
+
+Random-effects meta-regression                      Number of obs  =         9
+Method: REML                                        Residual heterogeneity:
+SE adjustment: Knapp–Hartung                                    tau2 =  .03304
+                                                              I2 (%) =   51.97
+                                                                  H2 =    2.08
+                                                       R-squared (%) =    0.00
+                                                    Model F(1,7)   =      0.03
+                                                    Prob > F       =    0.8649
+-------------------------------------------------------------------------------
+     _meta_es | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+--------------+----------------------------------------------------------------
+hba1c_improve |   .0079915   .0452843     0.18   0.865    -.0990888    .1150719
+        _cons |   .2522256   .1617534     1.56   0.163    -.1302605    .6347117
+-------------------------------------------------------------------------------
+Test of residual homogeneity: Q_res = chi2(7) = 14.37    Prob > Q_res = 0.0449
+
+. restore
+
+. 
+. log close
+      name:  <unnamed>
+       log:  /Users/titouancloarec/Desktop/Non-RCT_meta_analysis_results/formal_me
+> ta_regression_results.log
+  log type:  text
+ closed on:  28 Sep 2026, 13:16:01
+----------------------------------------------------------------------------------
