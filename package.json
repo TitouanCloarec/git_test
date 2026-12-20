@@ -1,0 +1,12 @@
+{
+  "name": "binder",
+  "private": true,
+  "description": "Track your Pokémon cards' value: photos, live prices, trends and alerts.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check-prices": "node scripts/check-prices.mjs",
+    "test:e2e": "node tests/e2e.mjs"
+  }
+}
