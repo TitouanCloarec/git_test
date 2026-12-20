@@ -373,7 +373,7 @@ import {
     list.innerHTML = '';
     try {
       const cards = await api.search(q, S.settings.lang, searchCtl.signal);
-      const shown = cards.slice(0, 120);
+      const shown = cards.slice(0, 300);
       hint.textContent = cards.length
         ? `${cards.length} match${cards.length === 1 ? '' : 'es'}${cards.length > shown.length ? `, showing ${shown.length}` : ''}. Tap yours.`
         : 'No cards found. Check the spelling, or search the name without the number.';
